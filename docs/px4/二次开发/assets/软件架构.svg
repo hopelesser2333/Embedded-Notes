@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1080" width="100%" style="max-width: 640px; background-color: #ffffff; font-family: &#39;PingFang SC&#39;, &#39;Microsoft YaHei&#39;, -apple-system, sans-serif;">
+  <defs>
+    
+    <style>
+      .outer-border { fill: #ffffff; stroke: #e0e0e0; stroke-width: 1.5; rx: 12px; }
+      .layer-card { rx: 8px; stroke: none; }
+      .sub-card { fill: #f8f9fa; rx: 6px; stroke: none; }
+      .text-title { font-size: 18px; font-weight: bold; fill: #111111; }
+      .text-layer-title { font-size: 15px; font-weight: bold; fill: #111111; }
+      .text-sub { font-size: 11px; fill: #666666; }
+      .text-code { font-family: 'Consolas', 'Courier New', monospace; font-size: 13px; fill: #2c3e50; }
+      .text-bullet { font-size: 13px; fill: #222222; }
+      .arrow { fill: none; stroke: #666666; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .bullet { fill: #222222; }
+    </style>
+  </defs>
+
+  
+  <rect x="10" y="10" width="620" height="1060" class="outer-border" />
+
+  
+  <text x="30" y="42" class="text-title">PX4 uORB 软件架构</text>
+
+  
+  <g transform="translate(30, 65)">
+    
+    <rect x="0" y="0" width="580" height="205" fill="#ebf2fc" class="layer-card" />
+    
+    
+    <text x="20" y="32" class="text-layer-title">第一层：应用层 (Application Layer)</text>
+    <text x="20" y="52" class="text-sub">PX4 各个业务模块</text>
+
+    
+    
+    <rect x="20" y="68" width="260" height="40" class="sub-card" />
+    <text x="35" y="93" class="text-code">sensors</text>
+
+    <rect x="300" y="68" width="260" height="40" class="sub-card" />
+    <text x="315" y="93" class="text-code">ekf2</text>
+
+    
+    <rect x="20" y="118" width="260" height="40" class="sub-card" />
+    <text x="35" y="143" class="text-code">mc_att_control</text>
+
+    <rect x="300" y="118" width="260" height="40" class="sub-card" />
+    <text x="315" y="143" class="text-code">mavlink</text>
+
+    
+    <text x="20" y="184" class="text-sub">调用 orb_advertise、orb_publish、orb_subscribe 等接口</text>
+  </g>
+
+  
+  <g transform="translate(320, 284)">
+    <path d="M -6 -10 L 0 -16 L 6 -10 M 0 -16 L 0 16 M -6 10 L 0 16 L 6 10" class="arrow" />
+  </g>
+
+  
+  <g transform="translate(30, 310)">
+    
+    <rect x="0" y="0" width="580" height="225" fill="#e8f7f2" class="layer-card" />
+    
+    
+    <text x="20" y="32" class="text-layer-title">第二层：uORB API / Manager 层</text>
+    <text x="20" y="52" class="text-sub">统一接口与主题管理</text>
+
+    
+    <g transform="translate(20, 75)">
+      
+      <circle cx="5" cy="0" r="2.5" class="bullet" />
+      <text x="20" y="4" class="text-code">uORB.h</text>
+
+      
+      <circle cx="5" cy="25" r="2.5" class="bullet" />
+      <text x="20" y="29" class="text-code">uORB.cpp</text>
+
+      
+      <circle cx="5" cy="50" r="2.5" class="bullet" />
+      <text x="20" y="54" class="text-code">uORBManager.hpp</text>
+
+      
+      <circle cx="5" cy="75" r="2.5" class="bullet" />
+      <text x="20" y="79" class="text-code">uORBManager.cpp</text>
+    </g>
+
+    
+    <text x="20" y="200" class="text-sub">负责接口封装、主题查找、打开节点、调用底层操作</text>
+  </g>
+
+  
+  <g transform="translate(320, 549)">
+    <path d="M -6 -10 L 0 -16 L 6 -10 M 0 -16 L 0 16 M -6 10 L 0 16 L 6 10" class="arrow" />
+  </g>
+
+  
+  <g transform="translate(30, 575)">
+    
+    <rect x="0" y="0" width="580" height="200" fill="#fdf3e2" class="layer-card" />
+    
+    
+    <text x="20" y="32" class="text-layer-title">第三层：设备节点管理层</text>
+    <text x="20" y="52" class="text-sub">主题实例的创建与管理</text>
+
+    
+    <g transform="translate(20, 75)">
+      
+      <circle cx="5" cy="0" r="2.5" class="bullet" />
+      <text x="20" y="4" class="text-code">DeviceMaster</text>
+
+      
+      <circle cx="5" cy="25" r="2.5" class="bullet" />
+      <text x="20" y="29" class="text-code">DeviceNode</text>
+
+      
+      <circle cx="5" cy="50" r="2.5" class="bullet" />
+      <text x="20" y="54" class="text-code">uORBDeviceNode</text>
+    </g>
+
+    
+    <text x="20" y="176" class="text-sub">负责主题实例、发布者和订阅者的设备访问关系</text>
+  </g>
+
+  
+  <g transform="translate(320, 789)">
+    <path d="M -6 -10 L 0 -16 L 6 -10 M 0 -16 L 0 16 M -6 10 L 0 16 L 6 10" class="arrow" />
+  </g>
+
+  
+  <g transform="translate(30, 815)">
+    
+    <rect x="0" y="0" width="580" height="225" fill="#f1ebf7" class="layer-card" />
+    
+    
+    <text x="20" y="32" class="text-layer-title">第四层：底层运行机制</text>
+
+    
+    <g transform="translate(20, 55)">
+      
+      <circle cx="5" cy="0" r="2.5" class="bullet" />
+      <text x="20" y="4" class="text-bullet">消息数据缓存</text>
+
+      
+      <circle cx="5" cy="25" r="2.5" class="bullet" />
+      <text x="20" y="29" class="text-bullet">消息序号与更新状态</text>
+
+      
+      <circle cx="5" cy="50" r="2.5" class="bullet" />
+      <text x="20" y="54" class="text-bullet">数据复制</text>
+
+      
+      <circle cx="5" cy="75" r="2.5" class="bullet" />
+      <text x="20" y="79" class="text-bullet">并发保护</text>
+
+      
+      <circle cx="5" cy="100" r="2.5" class="bullet" />
+      <text x="20" y="104" class="text-bullet">poll 通知</text>
+    </g>
+
+    
+    <text x="20" y="200" class="text-sub">真正完成数据存储、读取和订阅者同步</text>
+  </g>
+
+</svg>

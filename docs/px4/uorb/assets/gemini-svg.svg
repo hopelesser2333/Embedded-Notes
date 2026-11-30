@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 960" width="100%" style="max-width: 640px; background-color: white; font-family: &#39;PingFang SC&#39;, &#39;Helvetica Neue&#39;, Helvetica, Arial, sans-serif; font-size: 16px;">
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444" />
+    </marker>
+  </defs>
+
+  <style>
+    .box { fill: #f7f7f7; stroke: #444; stroke-width: 2; }
+    .pill { fill: #efefef; stroke: #444; stroke-width: 2; }
+    .txt { fill: #222; text-anchor: middle; dominant-baseline: central; }
+    .line { stroke: #444; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+    .plain-line { stroke: #444; stroke-width: 2; fill: none; }
+    .label { fill: #444; font-size: 14px; text-anchor: middle; dominant-baseline: central;}
+  </style>
+
+  
+  <g transform="translate(320, 40)">
+    <rect x="-45" y="-21" width="90" height="42" rx="21" ry="21" class="pill" />
+    <text class="txt">开始</text>
+  </g>
+  <line x1="320" y1="61" x2="320" y2="88" class="line" />
+
+  
+  <g transform="translate(320, 121)">
+    <rect x="-110" y="-31" width="220" height="62" class="box" />
+    <text class="txt" y="-7">新建任务test_app</text>
+    <text class="txt" y="15">run()</text>
+  </g>
+
+  
+  <line x1="320" y1="152" x2="320" y2="180" class="plain-line" />
+  <line x1="175" y1="180" x2="475" y2="180" class="plain-line" />
+  <line x1="175" y1="180" x2="175" y2="208" class="line" />
+  <line x1="475" y1="180" x2="475" y2="208" class="line" />
+
+  
+
+  
+  <g transform="translate(175, 241)">
+    <rect x="-110" y="-31" width="220" height="62" class="box" />
+    <text class="txt" y="-7">主题发送线程</text>
+    <text class="txt" y="15">thread_loop_send()</text>
+  </g>
+  <line x1="175" y1="272" x2="175" y2="300" class="line" />
+
+  
+  <g transform="translate(175, 324)">
+    <rect x="-80" y="-22" width="160" height="44" class="box" />
+    <text class="txt">公告主题</text>
+  </g>
+  <line x1="175" y1="346" x2="175" y2="374" class="line" />
+
+  
+  <g transform="translate(175, 398)">
+    <rect x="-80" y="-22" width="160" height="44" class="box" />
+    <text class="txt">while(true)</text>
+  </g>
+  <line x1="175" y1="420" x2="175" y2="454" class="line" />
+
+  
+  <g transform="translate(175, 478)">
+    <rect x="-80" y="-22" width="160" height="44" class="box" />
+    <text class="txt">填充主题数据</text>
+  </g>
+  <line x1="175" y1="500" x2="175" y2="534" class="line" />
+
+  
+  <g transform="translate(175, 558)">
+    <rect x="-80" y="-22" width="160" height="44" class="box" />
+    <text class="txt">发布主题</text>
+  </g>
+  <line x1="175" y1="580" x2="175" y2="634" class="line" />
+
+  
+  <g transform="translate(175, 658)">
+    <rect x="-80" y="-22" width="160" height="44" class="box" />
+    <text class="txt">延时</text>
+  </g>
+
+  
+  <path d="M 95 658 L 52 658 L 52 398 L 95 398" class="line" />
+
+
+  
+
+  
+  <g transform="translate(475, 241)">
+    <rect x="-110" y="-31" width="220" height="62" class="box" />
+    <text class="txt" y="-7">主题接收线程</text>
+    <text class="txt" y="15">thread_loop_receive()</text>
+  </g>
+  <line x1="475" y1="272" x2="475" y2="300" class="line" />
+
+  
+  <g transform="translate(475, 324)">
+    <rect x="-80" y="-22" width="160" height="44" class="box" />
+    <text class="txt">订阅主题</text>
+  </g>
+  <line x1="475" y1="346" x2="475" y2="374" class="line" />
+
+  
+  <g transform="translate(475, 398)">
+    <rect x="-80" y="-22" width="160" height="44" class="box" />
+    <text class="txt">while(true)</text>
+  </g>
+  <line x1="475" y1="420" x2="475" y2="444" class="line" />
+
+  
+  <g transform="translate(475, 496)">
+    <polygon points="0,-50 100,0 0,50 -100,0" class="box" />
+    <text class="txt" y="-12">检查主题数据</text>
+    <text class="txt" y="10">是否更新?</text>
+  </g>
+
+  
+  <path d="M 575 496 L 608 496 L 608 398 L 555 398" class="line" />
+  <text x="593" y="482" class="label">否</text>
+
+  
+  <line x1="475" y1="546" x2="475" y2="574" class="line" />
+  <text x="491" y="562" class="label">是</text>
+
+  
+  <g transform="translate(475, 598)">
+    <rect x="-80" y="-22" width="160" height="44" class="box" />
+    <text class="txt">获取主题数据</text>
+  </g>
+  <line x1="475" y1="620" x2="475" y2="646" class="line" />
+
+  
+  <g transform="translate(475, 670)">
+    <rect x="-80" y="-22" width="160" height="44" class="box" />
+    <text class="txt">打印主题数据</text>
+  </g>
+  <line x1="475" y1="692" x2="475" y2="718" class="line" />
+
+  
+  <g transform="translate(475, 742)">
+    <rect x="-80" y="-22" width="160" height="44" class="box" />
+    <text class="txt">延时</text>
+  </g>
+
+  
+  <path d="M 395 742 L 355 742 L 355 398 L 393 398" class="line" />
+
+  
+
+  
+  <path d="M 175 680 L 175 855 L 475 855 L 475 764" class="plain-line" />
+  <line x1="320" y1="855" x2="320" y2="888" class="line" />
+
+  
+  <g transform="translate(320, 909)">
+    <rect x="-45" y="-21" width="90" height="42" rx="21" ry="21" class="pill" />
+    <text class="txt">结束</text>
+  </g>
+
+</svg>
