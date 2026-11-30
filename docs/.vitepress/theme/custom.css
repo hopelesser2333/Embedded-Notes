@@ -61,3 +61,165 @@ html.dark body:has(.VPHome) .VPNavBar {
   background: rgba(25, 25, 28, 0.88);
   backdrop-filter: blur(10px);
 }
+
+
+/* ========================================
+   左侧导航栏：整体收起
+   ======================================== */
+
+@media (min-width: 960px) {
+  .VPSidebar {
+    transition: transform 0.25s ease;
+  }
+
+  /* 收起左侧导航 */
+  html.vp-sidebar-collapsed .VPSidebar {
+    transform: translateX(-100%);
+  }
+
+  /* 正文区域释放左侧导航占用的空间 */
+  html.vp-sidebar-collapsed .VPContent.has-sidebar {
+    padding-left: 0 !important;
+  }
+
+  /* 导航开关 */
+  .vp-sidebar-toggle {
+    position: fixed;
+    z-index: 100;
+    top: calc(var(--vp-nav-height) + 12px);
+    left: calc(var(--vp-sidebar-width) - 42px);
+
+    width: 30px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 6px;
+
+    background: var(--vp-c-bg);
+    color: var(--vp-c-text-2);
+
+    font-size: 22px;
+    cursor: pointer;
+
+    transition:
+      left 0.25s ease,
+      background 0.2s ease;
+  }
+
+  .vp-sidebar-toggle:hover {
+    background: var(--vp-c-bg-soft);
+    color: var(--vp-c-brand-1);
+  }
+
+  /* 收起后，按钮移动到屏幕左侧 */
+  html.vp-sidebar-collapsed .vp-sidebar-toggle {
+    left: 12px;
+  }
+}
+
+/* 移动端继续使用 VitePress 原生侧栏交互 */
+@media (max-width: 959px) {
+  .vp-sidebar-toggle {
+    display: none;
+  }
+}
+
+
+/* ========================================
+   右侧目录：自定义树形目录
+   ======================================== */
+
+/* 隐藏 VitePress 原生目录，使用自定义目录代替 */
+.VPDocAsideOutline {
+  display: none !important;
+}
+
+/* 目录整体 */
+.custom-outline {
+  width: 100%;
+  font-size: 13px;
+}
+
+/* 目录标题 */
+.custom-outline-title {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+/* 目录列表 */
+.custom-outline-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 每一行 */
+.custom-outline-row {
+  display: flex;
+  align-items: flex-start;
+  min-height: 28px;
+  gap: 4px;
+}
+
+/* 折叠按钮 */
+.custom-outline-toggle {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* 没有子标题的占位 */
+.custom-outline-spacer {
+  flex: 0 0 16px;
+  width: 16px;
+}
+
+/* 目录链接 */
+.custom-outline-row a {
+  flex: 1;
+  min-width: 0;
+
+  padding: 3px 0;
+  color: var(--vp-c-text-2);
+
+  text-decoration: none;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+/* 鼠标悬停 */
+.custom-outline-row a:hover {
+  color: var(--vp-c-brand-1);
+}
+
+/* 当前阅读位置 */
+.custom-outline-row a.active {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+/* 箭头悬停 */
+.custom-outline-toggle:hover {
+  color: var(--vp-c-brand-1);
+}
+
