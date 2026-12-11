@@ -5,7 +5,7 @@
 ## 学习内容
 
 - [MAVLink 协议基础](./MAVLink)
-- [MAVLink XML 结构和自定义](./MAVLink XML 结构和自定义)
+- [MAVLink XML 结构和自定义](./MAVLink%20XML%20结构和自定义.md)
 
 ## 笔记说明
 

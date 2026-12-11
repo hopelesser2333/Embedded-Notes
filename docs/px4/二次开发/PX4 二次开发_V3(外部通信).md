@@ -1420,7 +1420,52 @@ MAVLink 只定义了通信协议，并没有规定 PX4 应该如何组织自己�
 
 ### 自定义消息
 
+文档链接：[PX4 - Adding Standard MAVLink Definitions (Messages/Commands)](https://docs.px4.io/main/en/mavlink/adding_messages?utm_source=chatgpt.com)
 
+> **添加 MAVLink 消息定义，不等于实现了 MAVLink 消息的收发功能。**
+>
+> 这实际上是两个不同的开发阶段：
+>
+> + 消息定义阶段：规定通信双方交换什么数据、数据格式是什么。
+> + 消息收发阶段：在 PX4 源码中编写具体逻辑，决定什么时候发送、什么时候接收，以及收到数据后如何处理。
 
+#### **标准 MAVLink 消息**和自定义MAVLink消息
 
+1. 标准消息是经过 MAVLink 社区标准化的消息。
 
+主要涉及以下两个文件：
+
+| `common.xml`      | 已经正式纳入 MAVLink 标准的通用消息定义 |
+| ----------------- | --------------------------------------- |
+| `development.xml` | 正在开发、测试和评审中的消息定义        |
+
+2. 自定义消息就是没有被 MAVLink 标准收录，而是由开发者自行定义的消息。
+
+例如，伴飞无人机项目需要传输无线供电设备的工作状态：
+
+```
+MPPT_STATUS
+    voltage
+    current
+    power
+    temperature
+    efficiency
+```
+
+如果 MAVLink 标准中没有适合你的消息，就可以定义一条自己的消息。
+
+但这里存在一个问题：
+
+**通信双方必须使用相同的 MAVLink 消息定义。**
+
+假设：
+
++ PX4 使用了自定义 XML。
++ QGC 仍然使用官方 MAVLink XML。
++ 两者通信时，QGC 就可能无法正确识别这条自定义消息。
+
+因此，使用自定义消息时，需要同步维护：
+
+1. PX4 的 MAVLink 消息定义。
+2. QGC 的 MAVLink 消息定义。
+3. 其他需要解析这条消息的 SDK 或通信程序。
